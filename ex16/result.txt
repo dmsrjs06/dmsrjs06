@@ -1,0 +1,136 @@
+Students loaded : 32033 (distinct names: 20735)
+Quick sort (by name, Median-of-Three) comparisons : 574021  [sorted correctly: YES]
+
+Search Result
+Name    : Ryan
+Matches : 9
+  [1] ID      : 100068
+      Name    : Ryan (M)
+      Korean  : 81
+      English : 79
+      Math    : 13
+      Total   : 173
+  [2] ID      : 100738
+      Name    : Ryan (F)
+      Korean  : 38
+      English : 17
+      Math    : 63
+      Total   : 118
+  [3] ID      : 100810
+      Name    : Ryan (F)
+      Korean  : 26
+      English : 61
+      Math    : 43
+      Total   : 130
+  [4] ID      : 101481
+      Name    : Ryan (F)
+      Korean  : 32
+      English : 57
+      Math    : 72
+      Total   : 161
+  [5] ID      : 102532
+      Name    : Ryan (F)
+      Korean  : 49
+      English : 30
+      Math    : 72
+      Total   : 151
+  [6] ID      : 102616
+      Name    : Ryan (M)
+      Korean  : 5
+      English : 34
+      Math    : 91
+      Total   : 130
+  [7] ID      : 103277
+      Name    : Ryan (F)
+      Korean  : 47
+      English : 77
+      Math    : 53
+      Total   : 177
+  [8] ID      : 103338
+      Name    : Ryan (F)
+      Korean  : 55
+      English : 2
+      Math    : 39
+      Total   : 96
+  [9] ID      : 104020
+      Name    : Ryan (M)
+      Korean  : 70
+      English : 16
+      Math    : 36
+      Total   : 122
+
+(comparisons: sequential 32033, binary 21)
+
+Search Result
+Name    : Zzyzx
+Matches : 1
+  [1] ID      : 132033
+      Name    : Zzyzx (M)
+      Korean  : 42
+      English : 61
+      Math    : 14
+      Total   : 117
+
+(comparisons: sequential 32033, binary 16)
+
+Search Result
+Name    : Nobodyhere
+Result  : not found
+
+(comparisons: sequential 32033, binary 15)
+
+Sequential and binary search results identical for the demo names: YES
+
+Comparison Results (search list: 80% existing names, 20% absent names)
+
+K       Sequential       Quick + Binary   Fewer
+--------------------------------------------------------
+1       32033            574035           Sequential
+2       64066            574052           Sequential
+5       160165           574097           Sequential
+10      320330           574177           Sequential
+15      480495           574259           Sequential
+20      640660           574335           Quick + Binary
+25      800825           574414           Quick + Binary
+30      960990           574493           Quick + Binary
+40      1281320          574658           Quick + Binary
+50      1601650          574818           Quick + Binary
+100     3203300          575626           Quick + Binary
+200     6406600          577225           Quick + Binary
+500     16016500         582015           Quick + Binary
+1000    32033000         590071           Quick + Binary
+2000    64066000         606154           Quick + Binary
+5000    160165000        654304           Quick + Binary
+10000   320330000        734465           Quick + Binary
+
+First K where Quick + Binary < Sequential : 18 (stays ahead from K = 18)
+  K=17: Sequential 544561, Quick + Binary 574290 | K=18: Sequential 576594, Quick + Binary 574304
+
+--- Supplementary: breakdown and early-stop sequential search ---
+
+K       Seq(full scan) Seq(early stop) Binary part    Quick part    
+1       32033          11409           14             574021        
+2       64066          20309           31             574021        
+5       160165         82657           76             574021        
+10      320330         164805          156            574021        
+15      480495         213001          238            574021        
+20      640660         267699          314            574021        
+25      800825         377539          393            574021        
+30      960990         468642          472            574021        
+40      1281320        620536          637            574021        
+50      1601650        766118          797            574021        
+100     3203300        1543110         1605           574021        
+200     6406600        3241950         3204           574021        
+500     16016500       8038688         7994           574021        
+1000    32033000       16273711        16050          574021        
+2000    64066000       32202688        32133          574021        
+5000    160165000      79423792        80283          574021        
+10000   320330000      160193426       160444         574021        
+
+Early-stop sequential: first K where Quick + Binary < Sequential : 37 (stays ahead from K = 37)
+Average comparisons per search (K=10000): sequential full 32033.0, sequential early 16019.3, binary 16.04
+Result mismatches between the two methods over 10000 searches: 0
+
+--- Sensitivity of the crossover K to the search list (K up to 2000) ---
+100% existing names  full scan: first K 18 (stable from 18) | early stop: first K 46 (stable from 46) | binary avg 16.31 | mismatches 0
+100% absent names    full scan: first K 18 (stable from 18) | early stop: first K 18 (stable from 18) | binary avg 14.99 | mismatches 0
