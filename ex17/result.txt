@@ -1,0 +1,137 @@
+Students: 32033, total score range 5..295, distinct totals: 287 (avg 111.6 students per total, max 276 at total 153)
+Mean 148.84, std dev 49.97
+Distribution of total scores (one # = 200 students):
+    0- 19     53 
+   20- 39    317 #
+   40- 59    867 ####
+   60- 79   1550 #######
+   80- 99   2669 #############
+  100-119   3781 ##################
+  120-139   4561 ######################
+  140-159   4829 ########################
+  160-179   4398 #####################
+  180-199   3721 ##################
+  200-219   2645 #############
+  220-239   1556 #######
+  240-259    791 ###
+  260-279    258 #
+  280-299     37 
+Totals missing inside the range 5..295: 6 10 292 294
+
+Search Result (total = 150): found
+  211 students have this total (positions 16182..16392 in the sorted array); first three:
+   ID 100015  Lucas        K 24  E 28  M 98  Total 150
+   ID 100020  Ethan        K 59  E 43  M 48  Total 150
+   ID 100144  Jameson      K 6  E 94  M 50  Total 150
+  comparisons: binary 219, interpolation 215, index(m=50) 404 | results identical: YES
+
+Search Result (total = 6): not found
+  comparisons: binary 15, interpolation 4, index(m=50) 3 | results identical: YES
+
+Search Result (total = 300): not found
+  comparisons: binary 15, interpolation 1, index(m=50) 50 | results identical: YES
+
+[Experiment 1] Binary search vs Interpolation search (n = 32033, comparisons = key-vs-element comparisons)
+
+(a) Success, keys drawn from random students (10000 keys, popular totals appear more often)
+Method                 Avg.Comparisons   (search part + duplicate check)   Avg.Time    (search part only)
+--------------------------------------------------------------------------------------------------------
+Binary Search          185.81            (6.75     + 179.06  )             218.7     ns (58.9 ns)
+Interpolation Search   187.25            (8.20     + 179.06  )             321.8     ns (98.4 ns)
+(result mismatches vs linear-scan reference: binary 0, interpolation 0)
+
+(b) Success, every distinct total once (287 keys, popular and rare totals equally weighted)
+Method                 Avg.Comparisons   (search part + duplicate check)   Avg.Time    (search part only)
+--------------------------------------------------------------------------------------------------------
+Binary Search          120.77            (8.16     + 112.61  )             122.2     ns (16.7 ns)
+Interpolation Search   121.47            (8.87     + 112.61  )             223.9     ns (72.1 ns)
+(result mismatches vs linear-scan reference: binary 0, interpolation 0)
+
+(c) Failure inside the range (totals 6, 10, 292, 294 do not exist)
+Method                 Avg.Comparisons   (search part + duplicate check)   Avg.Time    (search part only)
+--------------------------------------------------------------------------------------------------------
+Binary Search          15.00             (15.00    + 0.00    )             27.9      ns (27.5 ns)
+Interpolation Search   5.00              (5.00     + 0.00    )             26.1      ns (25.2 ns)
+(result mismatches vs linear-scan reference: binary 0, interpolation 0)
+
+(d) Failure outside the range (totals 0,1,2,3,4,296,297,300,400)
+Method                 Avg.Comparisons   (search part + duplicate check)   Avg.Time    (search part only)
+--------------------------------------------------------------------------------------------------------
+Binary Search          14.44             (14.44    + 0.00    )             26.6      ns (26.0 ns)
+Interpolation Search   1.00              (1.00     + 0.00    )             6.1       ns (4.3 ns)
+(result mismatches vs linear-scan reference: binary 0, interpolation 0)
+
+Search-part comparisons for selected existing totals (binary / interpolation):
+  total   5 (  1 students): 14 /  1
+  total  40 ( 30 students):  8 / 10
+  total  80 (128 students):  8 / 10
+  total 120 (218 students):  7 /  8
+  total 150 (211 students):  7 /  3
+  total 200 (165 students):  7 / 10
+  total 250 ( 38 students): 10 / 11
+  total 295 (  1 students): 15 /  1
+
+[Experiment 2] Index search (n = 32033, index scanned sequentially, then the block scanned sequentially)
+Keys: 10000 (9000 successes drawn from random students + 1000 failures), the same list for every m
+
+Index Size (m)   Avg.Comparisons   (index + block)       Avg.Time     Build time   Index memory
+-----------------------------------------------------------------------------------------------
+1                15248.66          (1.00     + 15247.66)   18617.6   ns  0.002     us  8 bytes
+2                7803.31           (1.49     + 7801.82 )   9697.4    ns  0.004     us  16 bytes
+5                3184.81           (2.97     + 3181.84 )   4353.6    ns  0.014     us  40 bytes
+10               1679.54           (5.44     + 1674.10 )   1930.4    ns  0.031     us  80 bytes
+20               923.06            (10.37    + 912.70  )   1071.0    ns  0.066     us  160 bytes
+30               677.28            (15.30    + 661.98  )   1049.3    ns  0.103     us  240 bytes
+50               492.34            (25.15    + 467.19  )   745.6     ns  0.172     us  400 bytes
+75               402.01            (37.48    + 364.53  )   557.7     ns  0.273     us  600 bytes
+100              364.49            (49.80    + 314.69  )   729.0     ns  0.342     us  800 bytes
+150              337.90            (74.45    + 263.46  )   527.3     ns  0.527     us  1200 bytes
+179              341.92            (88.71    + 253.21  )   493.2     ns  0.638     us  1432 bytes
+200              337.81            (99.09    + 238.72  )   505.7     ns  0.709     us  1600 bytes
+300              359.39            (148.41   + 210.98  )   445.7     ns  1.057     us  2400 bytes
+500              439.87            (246.97   + 192.89  )   471.3     ns  1.756     us  4000 bytes
+1000             669.37            (493.50   + 175.87  )   726.9     ns  3.586     us  8000 bytes
+5000             2629.26           (2465.49  + 163.78  )   2345.6    ns  17.743    us  40000 bytes
+32033            15953.36          (15792.17 + 161.19  )   13953.4   ns  113.774   us  256264 bytes
+(result mismatches vs linear-scan reference over all listed m: 0)
+
+Best Index Size by comparisons : 135 (324.94 comparisons per search; sqrt(n) = 179.0)
+Best Index Size by time (among the table above): 300 (445.7 ns per search)
+
+Comparison curve (sweep over m, average comparisons per search):
+  m:          5     10     20     40     55    100    150    180    200    250    300    400    500    600    800   1000
+  cmp:     3185   1680    923    557    469    364    338    331    338    348    359    399    440    483    576    669
+
+Full sweep (m:comparisons):
+  5:3184.8 6:2711.6 7:2336.3 8:2069.7 9:1833.7 10:1679.5 11:1550.9 12:1438.1
+  13:1307.6 14:1253.6 15:1160.4 16:1122.7 17:1079.7 18:1024.8 19:959.4 20:923.1
+  21:900.8 22:871.8 23:827.0 24:807.4 25:773.1 26:752.1 27:715.3 28:702.2
+  29:715.4 30:677.3 31:668.5 32:650.3 33:648.6 34:633.3 35:595.2 36:608.8
+  37:595.9 38:580.2 39:563.9 40:557.3 41:557.8 42:543.6 43:527.0 44:538.8
+  45:501.3 46:509.0 47:514.4 48:510.9 49:503.0 50:492.3 51:493.7 52:472.9
+  53:480.9 54:460.8 55:469.4 56:454.9 57:459.1 58:462.9 59:448.9 60:440.1
+  65:425.6 70:405.1 75:402.0 80:390.9 85:392.2 90:369.1 95:372.3 100:364.5
+  105:352.2 110:354.9 115:344.6 120:343.2 125:347.0 130:342.6 135:324.9 140:332.7
+  145:339.0 150:337.9 155:332.9 160:334.7 165:338.6 170:340.8 175:332.5 180:331.4
+  185:334.5 190:334.7 195:334.7 200:337.8 205:334.3 210:334.6 215:338.9 220:339.4
+  225:342.0 230:337.5 235:343.0 240:342.2 245:342.9 250:347.9 255:347.6 260:343.8
+  265:349.0 270:345.9 275:352.3 280:356.8 285:356.5 290:357.4 295:358.7 300:359.4
+  305:358.5 310:363.1 315:363.6 320:366.5 325:367.4 330:371.4 335:373.7 340:376.0
+  345:373.9 350:375.8 355:379.1 360:379.1 365:381.5 370:384.5 375:386.8 380:389.1
+  385:391.7 390:391.6 395:392.7 400:398.7 420:404.0 440:412.6 460:421.0 480:429.5
+  500:439.9 520:447.0 540:456.1 560:464.5 580:474.2 600:482.8 620:490.5 640:500.1
+  660:510.2 680:519.2 700:528.4 720:537.3 740:546.8 760:555.9 780:564.8 800:576.1
+  820:583.7 840:594.2 860:603.1 880:612.3 900:622.1 920:631.1 940:641.1 960:650.2
+  980:660.1 1000:669.4
+
+Best m for other key lists (comparisons, sweep as above):
+  success, random students             best m = 135 (347.08 comparisons)
+  success, each distinct total once    best m = 180 (290.51 comparisons)
+  failure outside range                best m = 1 (1.56 comparisons)
+
+[Supplementary] Distribution effect, n = 32033 distinct sorted keys, every key searched once
+
+Distribution                          avg binary   avg interpolation   worst interpolation
+evenly spaced (uniform)               13.98        1.00                1
+bell-shaped like the real totals      13.98        7.54                25
+exponentially growing (skewed)        13.98        4868.44             14470
